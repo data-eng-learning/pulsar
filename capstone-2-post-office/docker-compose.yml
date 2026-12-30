@@ -1,0 +1,25 @@
+services:
+  pulsar:
+    image: apachepulsar/pulsar:4.2.0
+    container_name: pulsar-capstone2
+    command: >
+      /bin/bash -c "bin/apply-config-from-env.py conf/standalone.conf &&
+      exec bin/pulsar standalone --no-functions-worker --no-stream-storage"
+    environment:
+      PULSAR_PREFIX_brokerServicePort: "16650"
+      PULSAR_PREFIX_webServicePort: "18080"
+      PULSAR_PREFIX_advertisedAddress: "localhost"
+    ports:
+      - "16650:16650"
+      - "18080:18080"
+    volumes:
+      - pulsar-data:/pulsar/data
+    healthcheck:
+      test: ["CMD-SHELL", "bin/pulsar-admin --admin-url http://localhost:18080 brokers healthcheck"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 30s
+
+volumes:
+  pulsar-data:
