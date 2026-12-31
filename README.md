@@ -40,8 +40,3 @@ docker compose down -v   # also deletes the volume, so all data is lost
 
 The difference: `down` keeps the `pulsar-data` volume, so topics and messages survive the next `up`. `down -v` wipes it.
 
-## What I learned
-
-- I changed the ports to 16650 and 18080 so this lab does not clash with anything already using Pulsar's defaults (6650 and 8080).
-- I set `advertisedAddress` to `localhost` because the broker tells clients which address to connect to. Without it, the broker may hand back an address that only works inside the container, and the lookup would send my client to the wrong place.
-- A named volume keeps the data when the container is removed, and only `down -v` deletes it.
